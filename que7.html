@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Record Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px gray;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        button {
+            display: block;
+            margin: auto;
+            padding: 12px 25px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Record Management System</h1>
+
+        <p>
+            Click the button below to display student records
+            and perform different array operations.
+        </p>
+
+        <button onclick="displayRecords()">Display Records</button>
+
+    </div>
+
+    <script>
+
+        // Array of student objects
+
+        let students = [
+            {
+                studentId: 1,
+                name: "Rahul Sharma",
+                marks: 85,
+                attendance: 90
+            },
+            {
+                studentId: 2,
+                name: "Priya Singh",
+                marks: 72,
+                attendance: 85
+            },
+            {
+                studentId: 3,
+                name: "Amit Verma",
+                marks: 55,
+                attendance: 75
+            },
+            {
+                studentId: 4,
+                name: "Neha Gupta",
+                marks: 92,
+                attendance: 95
+            },
+            {
+                studentId: 5,
+                name: "Rohit Kumar",
+                marks: 65,
+                attendance: 80
+            }
+        ];
+
+        function displayRecords() {
+
+            // Display all student records
+
+            console.log("All Student Records:");
+            console.log(students);
+
+            // Using find() method
+
+            let student = students.find(function(s) {
+                return s.studentId === 3;
+            });
+
+            console.log("Student with ID 3:");
+            console.log(student);
+
+            // Using map() method
+
+            let studentNames = students.map(function(s) {
+                return s.name;
+            });
+
+            console.log("Names of All Students:");
+            console.log(studentNames);
+
+            // Using filter() method
+
+            let passedStudents = students.filter(function(s) {
+                return s.marks >= 60;
+            });
+
+            console.log("Students Scoring 60 or More Marks:");
+            console.log(passedStudents);
+
+            // Using forEach() method
+
+            console.log("Student Names and Marks:");
+
+            students.forEach(function(s) {
+                console.log(s.name + " - Marks: " + s.marks);
+            });
+
+            // Using reduce() to calculate total marks
+
+            let totalMarks = students.reduce(function(total, s) {
+                return total + s.marks;
+            }, 0);
+
+            console.log("Total Marks of All Students:");
+            console.log(totalMarks);
+
+            // Using reduce() to calculate average marks
+
+            let averageMarks = totalMarks / students.length;
+
+            console.log("Average Marks of All Students:");
+            console.log(averageMarks);
+
+        }
+
+    </script>
+
+</body>
+</html>
