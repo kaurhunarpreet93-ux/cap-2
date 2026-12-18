@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Store Billing System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .billing-box {
+            background-color: white;
+            width: 400px;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px gray;
+        }
+
+        h1 {
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="billing-box">
+
+        <h1>Shopping Store</h1>
+
+        <p>
+            Welcome to our shopping store!
+            Click the button below to generate your bill.
+        </p>
+
+        <button onclick="generateBill()">Generate Bill</button>
+
+    </div>
+
+    <script>
+
+        function generateBill() {
+
+            // Demonstrating JavaScript data types
+
+            let customerName = prompt("Enter your name:");
+
+            if (customerName === null || customerName.trim() === "") {
+                alert("Please enter a valid customer name.");
+                return;
+            }
+
+            let purchaseAmount = Number(prompt("Enter your purchase amount:"));
+
+            if (isNaN(purchaseAmount) || purchaseAmount < 0) {
+                alert("Please enter a valid purchase amount.");
+                return;
+            }
+
+            let membershipStatus = confirm("Are you a premium member?");
+
+            let discountAmount = 0;
+            let finalPayableAmount = purchaseAmount;
+
+            let storeName = "ABC Shopping Store"; 
+            let extraDetails = null;
+            let undefinedValue;
+            let customer = {
+                name: customerName,
+                amount: purchaseAmount,
+                premium: membershipStatus
+            };
+
+            let purchasedItems = ["Clothes", "Shoes", "Accessories"];
+
+            // Comparison operator
+
+            let isEligible = purchaseAmount >= 2000;
+
+            // Logical operator
+
+            let premiumDiscount = membershipStatus && isEligible;
+
+            // Ternary operator
+
+            discountAmount = isEligible
+                ? (membershipStatus ? purchaseAmount * 0.20 : purchaseAmount * 0.10)
+                : 0;
+
+            // Assignment operators
+
+            finalPayableAmount -= discountAmount;
+
+            // Displaying final billing summary
+
+            alert(
+                "===== ABC SHOPPING STORE =====\n\n" +
+                "Customer Name: " + customerName + "\n" +
+                "Purchase Amount: ₹" + purchaseAmount + "\n" +
+                "Membership Status: " +
+                (membershipStatus ? "Premium Member" : "Regular Member") + "\n" +
+                "Discount Received: ₹" + discountAmount + "\n" +
+                "Final Payable Amount: ₹" + finalPayableAmount + "\n\n" +
+                "Thank you for shopping with us!"
+            );
+
+            console.log("Store Name:", storeName);
+            console.log("Customer Object:", customer);
+            console.log("Purchased Items:", purchasedItems);
+            console.log("Null Value:", extraDetails);
+            console.log("Undefined Value:", undefinedValue);
+            console.log("Purchase Eligible:", isEligible);
+            console.log("Premium Discount Eligible:", premiumDiscount);
+
+        }
+
+    </script>
+
+</body>
+</html>
