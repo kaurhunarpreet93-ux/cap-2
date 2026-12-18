@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Personal Portfolio</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h2 {
+            color: #a78bfa;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+
+        section {
+            padding: 70px 8%;
+        }
+
+        .home {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0f172a, #312e81);
+        }
+
+        .home h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .home h1 span {
+            color: #a78bfa;
+        }
+
+        .home p {
+            font-size: 20px;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #8b5cf6;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #6d28d9;
+            transform: translateY(-3px);
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #a78bfa;
+        }
+
+        .about {
+            text-align: center;
+            line-height: 1.8;
+            max-width: 850px;
+            margin: auto;
+            color: #cbd5e1;
+        }
+
+        .services-container,
+        .projects-container,
+        .testimonials-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .service-card {
+            flex: 1;
+            min-width: 230px;
+            background-color: #1e293b;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #a78bfa;
+        }
+
+        .service-card h3 {
+            color: #a78bfa;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .project-card {
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            background-color: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 5px 20px #8b5cf655;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            color: #a78bfa;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .testimonial {
+            flex: 1;
+            min-width: 250px;
+            background-color: #1e293b;
+            padding: 25px;
+            border-left: 4px solid #8b5cf6;
+            border-radius: 8px;
+        }
+
+        .testimonial p {
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .testimonial h3 {
+            color: #a78bfa;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 14px;
+            border: 1px solid #475569;
+            border-radius: 5px;
+            background-color: #1e293b;
+            color: white;
+            outline: none;
+            width: 100%;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #a78bfa;
+        }
+
+        .contact-form textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        footer {
+            background-color: #1e293b;
+            text-align: center;
+            padding: 30px 15px;
+            color: #cbd5e1;
+        }
+
+        footer .social-links {
+            margin-top: 15px;
+        }
+
+        footer a {
+            color: #a78bfa;
+            text-decoration: none;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .home h1 {
+                font-size: 35px;
+            }
+
+            .home p {
+                font-size: 17px;
+            }
+
+            section {
+                padding: 50px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>MyPortfolio</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#work">My Work</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="home" id="home">
+        <h1>Hello, I'm <span>Rahul Sharma</span></h1>
+
+        <p>Web Developer | Graphic Designer | Creative Freelancer</p>
+
+        <a href="#work" class="btn">Explore My Work</a>
+    </section>
+
+    <section id="about">
+        <h2 class="heading">About Me</h2>
+
+        <div class="about">
+            <p>
+                Hello! My name is Rahul Sharma. I am a passionate web developer
+                and creative designer who enjoys building modern and attractive
+                websites. I have an interest in HTML, CSS, web designing, and
+                graphic designing. My goal is to create user-friendly digital
+                experiences and continuously improve my skills by working on
+                new and creative projects.
+            </p>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="heading">My Services</h2>
+
+        <div class="services-container">
+
+            <div class="service-card">
+                <h3>Web Development</h3>
+                <p>
+                    Creating responsive and modern websites using HTML,
+                    CSS, and other web technologies.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Graphic Designing</h3>
+                <p>
+                    Designing creative logos, banners, posters,
+                    and attractive graphics.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>UI/UX Designing</h3>
+                <p>
+                    Designing simple, attractive, and user-friendly
+                    interfaces for websites and applications.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="work">
+        <h2 class="heading">My Work</h2>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600" alt="Website project">
+
+                <div class="project-info">
+                    <h3>Business Website</h3>
+                    <p>
+                        A modern business website designed to display
+                        company services and information.
+                    </p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=600" alt="Graphic design project">
+
+                <div class="project-info">
+                    <h3>Graphic Design</h3>
+                    <p>
+                        A creative graphic design project featuring
+                        attractive colors and modern layouts.
+                    </p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1559028006-448665bd7c7f?w=600" alt="UI UX project">
+
+                <div class="project-info">
+                    <h3>UI/UX Design</h3>
+                    <p>
+                        A clean and user-friendly interface design
+                        for a modern digital application.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2 class="heading">Client Testimonials</h2>
+
+        <div class="testimonials-container">
+
+            <div class="testimonial">
+                <p>
+                    "Rahul did an excellent job creating our website.
+                    The design was clean, professional, and easy to use.
+                    Highly recommended!"
+                </p>
+                <h3>- Amit Verma</h3>
+            </div>
+
+            <div class="testimonial">
+                <p>
+                    "I really liked the creativity and attention to detail.
+                    The project was completed on time and the results
+                    were amazing."
+                </p>
+                <h3>- Priya Singh</h3>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="heading">Contact Me</h2>
+
+        <form class="contact-form">
+
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Your Email" required>
+
+            <input type="text" placeholder="Subject" required>
+
+            <textarea placeholder="Your Message" required></textarea>
+
+            <button type="submit" class="btn">Send Message</button>
+
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 Rahul Sharma. All Rights Reserved.</p>
+
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">GitHub</a>
+        </div>
+    </footer>
+
+</body>
+</html>
