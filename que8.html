@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant Food Ordering System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px gray;
+            text-align: center;
+        }
+
+        h1 {
+            color: #9a3412;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #ea580c;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #c2410c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>ABC Restaurant</h1>
+
+        <p>
+            Welcome to ABC Restaurant!
+            Enjoy delicious food at affordable prices.
+            Click the button below to place your order.
+        </p>
+
+        <button onclick="placeOrder()">Order Now</button>
+
+    </div>
+
+    <script>
+
+        // Array of food item objects
+
+        let foodItems = [
+            {
+                itemId: 1,
+                itemName: "Pizza",
+                price: 250,
+                available: true
+            },
+            {
+                itemId: 2,
+                itemName: "Burger",
+                price: 120,
+                available: true
+            },
+            {
+                itemId: 3,
+                itemName: "Pasta",
+                price: 180,
+                available: true
+            },
+            {
+                itemId: 4,
+                itemName: "Sandwich",
+                price: 100,
+                available: true
+            },
+            {
+                itemId: 5,
+                itemName: "Cold Coffee",
+                price: 150,
+                available: false
+            }
+        ];
+
+        // Demonstrating JavaScript data types
+
+        let restaurantName = "ABC Restaurant";
+        let itemPrice = 250;
+        let isAvailable = true;
+        let extraDetails = null;
+        let undefinedValue;
+        let customer = {
+            name: "Rahul",
+            member: true
+        };
+        let menu = ["Pizza", "Burger", "Pasta"];
+
+        function placeOrder() {
+
+            // Accepting customer details
+
+            let customerName = prompt("Enter your name:");
+
+            if (customerName === null || customerName.trim() === "") {
+                alert("Please enter a valid name.");
+                return;
+            }
+
+            let itemId = Number(prompt(
+                "Enter Food Item ID:\n" +
+                "1. Pizza - ₹250\n" +
+                "2. Burger - ₹120\n" +
+                "3. Pasta - ₹180\n" +
+                "4. Sandwich - ₹100\n" +
+                "5. Cold Coffee - ₹150 (Unavailable)"
+            ));
+
+            // Using find() method
+
+            let selectedItem = foodItems.find(function(item) {
+                return item.itemId === itemId;
+            });
+
+            console.log("Selected Food Item:");
+            console.log(selectedItem);
+
+            if (!selectedItem || !selectedItem.available) {
+                alert("Invalid item or item is currently unavailable.");
+                return;
+            }
+
+            // Accepting quantity
+
+            let quantity = Number(prompt("Enter quantity:"));
+
+            if (!Number.isInteger(quantity) || quantity <= 0) {
+                alert("Please enter a valid quantity.");
+                return;
+            }
+
+            // Using confirm()
+
+            let isMember = confirm(
+                "Are you a registered member of ABC Restaurant?"
+            );
+
+            // Using map() method
+
+            let availableItems = foodItems
+                .filter(function(item) {
+                    return item.available;
+                })
+                .map(function(item) {
+                    return item.itemName;
+                });
+
+            console.log("Available Food Items:");
+            console.log(availableItems);
+
+            // Using filter() method
+
+            let affordableItems = foodItems.filter(function(item) {
+                return item.price < 200;
+            });
+
+            console.log("Food Items Below ₹200:");
+            console.log(affordableItems);
+
+            // Using forEach() method
+
+            console.log("Available Food Items and Prices:");
+
+            foodItems.forEach(function(item) {
+                if (item.available) {
+                    console.log(item.itemName + " - ₹" + item.price);
+                }
+            });
+
+            // Using reduce() method
+
+            let totalMenuValue = foodItems.reduce(function(total, item) {
+                return total + item.price;
+            }, 0);
+
+            console.log("Total Value of All Menu Items:");
+            console.log(totalMenuValue);
+
+            // Arithmetic and assignment operators
+
+            let totalAmount = selectedItem.price * quantity;
+
+            let discountAmount = 0;
+
+            let finalAmount = totalAmount;
+
+            // Comparison operator
+
+            let isEligible = totalAmount >= 500;
+
+            // Logical operator
+
+            let memberEligible = isMember && isEligible;
+
+            // Ternary operator
+
+            discountAmount = isEligible
+                ? (isMember ? totalAmount * 0.15 : totalAmount * 0.05)
+                : 0;
+
+            // Assignment operator
+
+            finalAmount -= discountAmount;
+
+            // Final billing summary
+
+            alert(
+                "===== ABC RESTAURANT =====\n\n" +
+                "Customer Name: " + customerName + "\n" +
+                "Selected Item: " + selectedItem.itemName + "\n" +
+                "Quantity: " + quantity + "\n" +
+                "Membership Status: " +
+                (isMember ? "Registered Member" : "Non-Registered Member") + "\n" +
+                "Total Amount: ₹" + totalAmount + "\n" +
+                "Discount Received: ₹" + discountAmount + "\n" +
+                "Final Payable Amount: ₹" + finalAmount + "\n\n" +
+                "Thank you for ordering!"
+            );
+
+            console.log("Customer Name:", customerName);
+            console.log("Membership Status:", isMember);
+            console.log("Order Amount:", totalAmount);
+            console.log("Discount Eligible:", memberEligible);
+            console.log("Discount Amount:", discountAmount);
+            console.log("Final Payable Amount:", finalAmount);
+
+            console.log("Restaurant Name:", restaurantName);
+            console.log("Number:", itemPrice);
+            console.log("Boolean:", isAvailable);
+            console.log("Null:", extraDetails);
+            console.log("Undefined:", undefinedValue);
+            console.log("Object:", customer);
+            console.log("Array:", menu);
+
+        }
+
+    </script>
+
+</body>
+</html>
