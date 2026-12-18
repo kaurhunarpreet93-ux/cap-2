@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Academic Performance Dashboard</title>
+
+<style>
+body {
+    font-family: Arial;
+    background-color: #eef3f9;
+    padding: 20px;
+}
+
+#dashboard {
+    width: 80%;
+    margin: auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+    color: navy;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.section {
+    flex: 1;
+    min-width: 250px;
+    padding: 20px;
+    background-color: #f5f8fc;
+    border: 1px solid gray;
+    border-radius: 10px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input, select {
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+
+button {
+    padding: 12px 20px;
+    background-color: navy;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: blue;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #e4efff;
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="dashboard">
+
+<h1>Student Academic Performance Dashboard</h1>
+
+<div class="container">
+
+<div class="section">
+
+<h2>Student Details</h2>
+
+<label>Student Name:</label>
+<input type="text" id="name" placeholder="Enter name">
+
+<label>Student ID:</label>
+<input type="number" id="sid" placeholder="Enter ID">
+
+<label>Course:</label>
+<select id="course">
+<option>BCA</option>
+<option>B.Tech</option>
+<option>BBA</option>
+</select>
+
+<label>Gender:</label>
+<input type="radio" name="gender" value="Male" checked> Male
+<input type="radio" name="gender" value="Female"> Female
+<input type="radio" name="gender" value="Other"> Other
+
+</div>
+
+<div class="section">
+
+<h2>Academic Details</h2>
+
+<label>Python Marks:</label>
+<input type="number" id="python" min="0" max="100">
+
+<label>Mathematics Marks:</label>
+<input type="number" id="maths" min="0" max="100">
+
+<label>Computer Science Marks:</label>
+<input type="number" id="computer" min="0" max="100">
+
+<br><br>
+
+<button onclick="calculate()">Calculate Performance</button>
+
+</div>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+alert("Welcome to Student Academic Performance Dashboard!");
+
+var student = prompt("Enter your name:");
+
+var choice = confirm("Do you want to calculate your academic performance?");
+
+if (choice == true) {
+    document.getElementById("name").value = student;
+}
+
+function calculate() {
+
+    var name = document.getElementById("name").value;
+    var id = document.getElementById("sid").value;
+    var course = document.getElementById("course").value;
+
+    var p = document.getElementById("python").value;
+    var m = document.getElementById("maths").value;
+    var c = document.getElementById("computer").value;
+
+    if (name == "" || id == "" || p == "" || m == "" || c == "") {
+        alert("Please fill all details!");
+        return;
+    }
+
+    p = Number(p);
+    m = Number(m);
+    c = Number(c);
+
+    if (p < 0 || p > 100 || m < 0 || m > 100 || c < 0 || c > 100) {
+        document.getElementById("result").innerHTML = "Invalid marks! Enter marks between 0 and 100.";
+        return;
+    }
+
+    var total = p + m + c;
+    var average = total / 3;
+    var grade;
+
+    if (average >= 90) {
+        grade = "A+";
+    }
+    else if (average >= 80) {
+        grade = "A";
+    }
+    else if (average >= 70) {
+        grade = "B";
+    }
+    else if (average >= 60) {
+        grade = "C";
+    }
+    else if (average >= 40) {
+        grade = "D";
+    }
+    else {
+        grade = "Fail";
+    }
+
+    var passed = (p >= 40 && m >= 40 && c >= 40);
+
+    var eligibility = passed ? "Eligible" : "Not Eligible";
+
+    var gender = document.querySelector('input[name="gender"]:checked').value;
+
+    document.getElementById("result").innerHTML =
+    "<h2>Student Performance Result</h2>" +
+    "Student Name: " + name + "<br><br>" +
+    "Student ID: " + id + "<br><br>" +
+    "Course: " + course + "<br><br>" +
+    "Gender: " + gender + "<br><br>" +
+    "Total Marks: " + total + " / 300<br><br>" +
+    "Average Marks: " + average.toFixed(2) + "<br><br>" +
+    "Grade: " + grade + "<br><br>" +
+    "Result: " + (passed ? "Pass" : "Fail") + "<br><br>" +
+    "Next Semester: " + eligibility;
+}
+
+</script>
+
+</body>
+</html>
