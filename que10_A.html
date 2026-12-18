@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Academic Performance Dashboard</title>
+</head>
+<body>
+
+    <h1>Student Academic Performance Dashboard</h1>
+    <h2>Student Details Form</h2>
+
+    <form>
+
+        <label>Student Name:</label>
+        <input type="text" id="name"
+        placeholder="Enter student name" required>
+
+        <br><br>
+
+        <label>Student ID:</label>
+        <input type="number" id="studentid"
+        placeholder="Enter student ID" required min="1">
+
+        <br><br>
+
+        <label>Course:</label>
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option>BCA</option>
+            <option>B.Tech</option>
+            <option>BBA</option>
+            <option>MCA</option>
+        </select>
+
+        <br><br>
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male" required> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+
+        <br><br>
+
+        <h3>Select Subjects:</h3>
+
+        <input type="checkbox" name="subject" value="Python" checked>
+        Python
+
+        <input type="checkbox" name="subject" value="Mathematics">
+        Mathematics
+
+        <input type="checkbox" name="subject" value="Computer Science">
+        Computer Science
+
+        <br><br>
+
+        <h3>Enter Subject Marks (Out of 100):</h3>
+
+        <label>Python:</label>
+        <input type="number" id="python"
+        placeholder="Enter marks" min="0" max="100" required>
+
+        <br><br>
+
+        <label>Mathematics:</label>
+        <input type="number" id="maths"
+        placeholder="Enter marks" min="0" max="100" required>
+
+        <br><br>
+
+        <label>Computer Science:</label>
+        <input type="number" id="computer"
+        placeholder="Enter marks" min="0" max="100" required>
+
+        <br><br>
+
+        <button type="submit">Submit Details</button>
+        <button type="reset">Reset Form</button>
+
+    </form>
+
+</body>
+</html>
